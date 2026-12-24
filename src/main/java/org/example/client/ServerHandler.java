@@ -1,0 +1,33 @@
+package org.example.client;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.Socket;
+
+
+public class ServerHandler implements Runnable{
+    Socket clientSocket;
+
+    public ServerHandler(Socket clientSocket){
+        this.clientSocket = clientSocket;
+    }
+
+
+    @Override
+    public void run(){
+        try {
+            BufferedReader in =  new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+            String serverWord;
+            while(true){
+                serverWord = in.readLine();
+                if (serverWord.equals(null)){
+                    break;
+                }
+                System.out.println("Answer of server: " + serverWord);
+            }
+        }catch(IOException e){
+            System.out.println("Server not listen " + e.getMessage());
+        }
+    }
+}

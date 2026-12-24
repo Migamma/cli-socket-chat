@@ -8,9 +8,12 @@ public class Client {
     public static void main(String[] args){
         try (Socket clientSocket = new Socket("localhost", 8000);
              BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-             BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-             BufferedWriter out = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()));) {
+             BufferedWriter out = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()))) {
             String word;
+            ServerHandler serverHand = new ServerHandler(clientSocket);
+            Thread thread  = new Thread(serverHand);
+            thread.setDaemon(true);
+            thread.start();
             do {
                 System.out.println("Input message for server: ");
                 word = reader.readLine();
@@ -19,8 +22,6 @@ public class Client {
                 if (word.equals("exit")){
                     break;
                 }
-                String serverWord = in.readLine();
-                System.out.println("Answer of server: " + serverWord);
             } while (!word.equals("exit"));
         } catch (IOException e){
             throw new RuntimeException(e);
