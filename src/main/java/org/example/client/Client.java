@@ -6,7 +6,7 @@ import java.net.Socket;
 public class Client {
 
     public static void main(String[] args){
-        try (Socket clientSocket = new Socket("localhost", 8000);
+        try (Socket clientSocket = new Socket("localhost", Integer.parseInt(args[0]));
              BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
              BufferedWriter out = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()))) {
             String word;
@@ -15,7 +15,7 @@ public class Client {
             thread.setDaemon(true);
             thread.start();
             do {
-                System.out.println("Input message for server: ");
+                System.out.print("> ");
                 word = reader.readLine();
                 out.write(word + "\n");
                 out.flush();

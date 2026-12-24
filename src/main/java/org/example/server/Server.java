@@ -10,7 +10,7 @@ public class Server {
     private static final List<ClientHandler> clients = new CopyOnWriteArrayList<>();
 
     public static void main(String[] args){
-        try (ServerSocket server = new ServerSocket(8000)){
+        try (ServerSocket server = new ServerSocket(Integer.parseInt(args[0]))){
             while (true){
                 Socket socketClient = server.accept();
                 ClientHandler handler = new ClientHandler(socketClient);

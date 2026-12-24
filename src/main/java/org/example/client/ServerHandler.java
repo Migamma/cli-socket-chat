@@ -24,7 +24,7 @@ public class ServerHandler implements Runnable{
                 if (serverWord.equals(null)){
                     break;
                 }
-                System.out.println("Answer of server: " + serverWord);
+                System.out.println(serverWord);
             }
         }catch(IOException e){
             System.out.println("Server not listen " + e.getMessage());
