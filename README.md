@@ -19,12 +19,12 @@ Entry points: `org.example.client.Client` and `org.example.server.Server`.
 
 First, you start a `Server`:
 ```bash
-java -jar target/cli-socket-chat-<version>-server.jar
+java -jar target/cli-socket-chat-<version>-server.jar <port>
 ```
 
 To connect to the chat server, run: 
 ```bash 
-java -jar target/cli-socket-chat-<version>-client.jar
+java -jar target/cli-socket-chat-<version>-client.jar <port>
 ```
 
 
