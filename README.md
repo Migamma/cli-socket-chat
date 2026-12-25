@@ -31,18 +31,19 @@ java -jar target/cli-socket-chat-<version>-client.jar <port>
 ## Example 
 Client_1:
 ```bash
+Enter nick: client_1
 > hi
-> how are you?
+client_2: hi
 ```
 Client_2:
 ```bash
-hi
-how are you?
-> 
+Enter nick: client_2
+client_1: hi
+> hi
 ```
 
 Server:
 ```bash
-Client message: hi
-Client message: how are you?
+client_1: hi
+client_2: hi
 ```
