@@ -8,6 +8,7 @@ import java.net.Socket;
 
 public class ServerHandler implements Runnable{
     Socket clientSocket;
+    String username;
 
     public ServerHandler(Socket clientSocket){
         this.clientSocket = clientSocket;

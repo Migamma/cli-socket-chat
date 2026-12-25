@@ -27,7 +27,7 @@ public class Server {
             if (client.equals(sender)){
                 continue;
             }
-            client.sendMessage(message);
+            client.sendMessage(sender.getUserName(), message);
         }
     }
 

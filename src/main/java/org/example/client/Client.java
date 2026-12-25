@@ -10,6 +10,13 @@ public class Client {
              BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
              BufferedWriter out = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()))) {
             String word;
+            String username = "";
+            while (username.trim().isEmpty()){
+                System.out.print("Enter nick: ");
+                username = reader.readLine();
+                out.write(username + "\n");
+                out.flush();
+            }
             ServerHandler serverHand = new ServerHandler(clientSocket);
             Thread thread  = new Thread(serverHand);
             thread.setDaemon(true);
